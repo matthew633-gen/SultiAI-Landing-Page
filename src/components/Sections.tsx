@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Bot, Brain, Languages, Lightbulb, Mic, Sparkles, Trophy, Users } from 'lucide-react'
+import { Bot, Brain, Languages, Lightbulb, Mic, Route, ScanLine, Sparkles, Trophy, Users, Watch } from 'lucide-react'
 import {
   CORE_LOOP,
   FEATURES,
@@ -89,7 +89,7 @@ function Flow({ items, muted }: { items: string[]; muted?: boolean }) {
   )
 }
 
-const ICONS = { mic: Mic, brain: Brain, lightbulb: Lightbulb, languages: Languages, bot: Bot, sparkles: Sparkles, users: Users, trophy: Trophy }
+const ICONS = { mic: Mic, brain: Brain, lightbulb: Lightbulb, languages: Languages, bot: Bot, sparkles: Sparkles, users: Users, trophy: Trophy, scan: ScanLine, route: Route, watch: Watch }
 
 export function Features() {
   return (
@@ -186,7 +186,7 @@ export function Modules() {
               </>
             }
           >
-            The full learning toolkit inside the SultiAI app — from voice practice with SULTI to culture notes.
+            The full learning toolkit inside SultiAI — web app and Android APK — from AI coaches to the Living Lexicon.
           </SectionHead>
         </div>
 

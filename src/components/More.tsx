@@ -1,15 +1,16 @@
 import { useState } from 'react'
-import { ArrowRight, Check, ChevronDown, Cloud, Download, GraduationCap, Github, HardDrive, MapPin, Smartphone } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Cloud, Download, Globe, GraduationCap, Github, HardDrive, MapPin, Smartphone } from 'lucide-react'
 import {
-  ACOUSTIC_FEATURES,
   ADVISER,
   AI_ENDPOINTS,
   APP,
+  CLOUD_MODELS,
   FAQ,
   LINKS,
   LOCAL_MODELS,
   PHASES,
   PIPELINE,
+  PROVIDERS,
   SCHOOL,
   STACK,
   TEAM,
@@ -49,15 +50,15 @@ export function Technology() {
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        {/* Pronunciation engine */}
+        {/* Provider chain */}
         <div className="reveal rounded-3xl border border-mint/25 bg-gradient-to-br from-mint/[0.08] to-transparent p-6 sm:p-8">
-          <div className="text-xs font-bold uppercase tracking-widest text-mint-soft">Acoustic pronunciation engine</div>
+          <div className="text-xs font-bold uppercase tracking-widest text-mint-soft">AI provider chain</div>
           <p className="mt-3 text-white/65">
-            A Python FastAPI service built with librosa and Praat scores your recording from 0–100 with a phoneme-by-phoneme
-            breakdown and tips.
+            A Node.js/Express backend routes every coach through a fallback chain — Groq, OpenRouter, and Gemini —
+            with Whisper large-v3 for speech-to-text and neural TTS for voice.
           </p>
           <ul className="mt-6 space-y-3">
-            {ACOUSTIC_FEATURES.map((f) => (
+            {PROVIDERS.map((f) => (
               <li key={f.name} className="flex gap-3">
                 <span className="mt-0.5 w-20 shrink-0 rounded-md bg-mint/15 px-2 py-0.5 text-center font-mono text-xs font-bold text-mint-glow">
                   {f.name}
@@ -100,7 +101,7 @@ export function Technology() {
           <div className="reveal grid gap-5 sm:grid-cols-2">
             <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6">
               <HardDrive size={18} className="text-mint" />
-              <div className="mt-3 font-bold">Local AI mode</div>
+              <div className="mt-3 font-bold">On-server NLP</div>
               <ul className="mt-3 space-y-2 text-sm">
                 {LOCAL_MODELS.map((m) => (
                   <li key={m.model}>
@@ -113,11 +114,16 @@ export function Technology() {
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6">
               <Cloud size={18} className="text-sun" />
-              <div className="mt-3 font-bold">Cloud AI mode</div>
-              <p className="mt-3 text-sm text-white/55">
-                Groq for fast language-model inference and xAI realtime voice sessions for Voice Mode — enabled when the backend
-                is configured for them.
-              </p>
+              <div className="mt-3 font-bold">Cloud AI providers</div>
+              <ul className="mt-3 space-y-2 text-sm">
+                {CLOUD_MODELS.map((m) => (
+                  <li key={m.model}>
+                    <span className="font-semibold">{m.model}</span>{' '}
+                    <span className="text-white/40">· {m.size}</span>
+                    <div className="text-xs text-white/50">{m.purpose}</div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -128,10 +134,10 @@ export function Technology() {
 
 export function DownloadSection() {
   const steps = [
-    'Open the SultiAI APK on Google Drive from your Android phone.',
-    'Tap the download icon to save the file to your device.',
-    'Open the downloaded APK. If asked, allow your browser or Files app to install unknown apps.',
-    'Launch SultiAI and say “Hi Sulti” to start your first conversation.',
+    'Open sultiai-app.onrender.com in any browser — no install needed — or grab the Android APK.',
+    'Sign in and pick your native language and learning goal.',
+    'Start with a coach chat, a voice session, or a daily challenge.',
+    'Earn XP, keep your streak, and say your first confident “kumusta”.',
   ]
   return (
     <section id="download" className="relative overflow-hidden py-24 lg:py-32">
@@ -141,17 +147,20 @@ export function DownloadSection() {
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
               <span className="eyebrow">
-                <Smartphone size={14} /> Get the app
+                <Smartphone size={14} /> Get started
               </span>
               <h2 className="mt-4 text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                 Your first <span className="font-display italic text-gradient">“kumusta”</span> is one tap away.
               </h2>
               <p className="mt-5 max-w-lg text-lg text-white/60">
-                Download the SultiAI Android APK directly. It's free, and no app store is required.
+                SultiAI runs free in your browser — no install, no app store. Prefer an app icon? The Android APK is on Google Drive.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <a href={LINKS.apk} target="_blank" rel="noreferrer" className="btn btn-primary text-base">
-                  <Download size={19} /> Download APK from Google Drive
+                <a href={LINKS.web} target="_blank" rel="noreferrer" className="btn btn-primary text-base">
+                  <Globe size={19} /> Open Web App — No Install
+                </a>
+                <a href={LINKS.apk} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                  <Download size={17} /> Download APK
                 </a>
                 <a href={LINKS.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
                   <Github size={17} /> Source code
@@ -168,7 +177,7 @@ export function DownloadSection() {
                 </div>
                 <div>
                   <dt className="text-white/40">Platform</dt>
-                  <dd className="font-semibold">Android (APK)</dd>
+                  <dd className="font-semibold">Web + Android APK</dd>
                 </div>
                 <div>
                   <dt className="text-white/40">Built with</dt>
@@ -179,7 +188,7 @@ export function DownloadSection() {
 
             <div className="space-y-5">
               <div className="rounded-3xl bg-black/30 p-6 ring-1 ring-white/10">
-                <div className="text-xs font-bold uppercase tracking-widest text-white/40">How to install</div>
+                <div className="text-xs font-bold uppercase tracking-widest text-white/40">How to get started</div>
                 <ol className="mt-4 space-y-4">
                   {steps.map((s, k) => (
                     <li key={k} className="flex gap-3 text-sm">
@@ -348,12 +357,13 @@ export function Footer() {
           </div>
           <nav className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm text-white/55" aria-label="Footer">
             <a href="#features" className="hover:text-white">Features</a>
-            <a href={LINKS.apk} target="_blank" rel="noreferrer" className="hover:text-white">Download APK</a>
+            <a href={LINKS.web} target="_blank" rel="noreferrer" className="hover:text-white">Open Web App</a>
             <a href="#modules" className="hover:text-white">Modules</a>
-            <a href={LINKS.github} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>
+            <a href={LINKS.apk} target="_blank" rel="noreferrer" className="hover:text-white">Download APK</a>
             <a href="#technology" className="hover:text-white">AI Technology</a>
             <a href={LINKS.authors} target="_blank" rel="noreferrer" className="hover:text-white">Authors</a>
             <a href="#faq" className="hover:text-white">FAQ</a>
+            <a href={LINKS.github} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>
             <a href={LINKS.license} target="_blank" rel="noreferrer" className="hover:text-white">MIT License</a>
           </nav>
         </div>

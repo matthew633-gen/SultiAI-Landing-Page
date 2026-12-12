@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Download, Github, Menu, X } from 'lucide-react'
+import { Download, Github, Globe, Menu, X } from 'lucide-react'
 import { LINKS } from '@/data/sultiai'
 
 const NAV = [
@@ -59,8 +59,16 @@ export function Header() {
           >
             <Github size={17} />
           </a>
-          <a href={LINKS.apk} target="_blank" rel="noreferrer" className="btn btn-primary !px-4 !py-2.5 text-sm">
-            <Download size={15} /> Download APK
+          <a
+            href={LINKS.apk}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden h-10 items-center gap-2 rounded-full border border-white/10 px-4 text-sm text-white/70 transition hover:text-white sm:flex"
+          >
+            <Download size={15} /> APK
+          </a>
+          <a href={LINKS.web} target="_blank" rel="noreferrer" className="btn btn-primary !px-4 !py-2.5 text-sm">
+            <Globe size={15} /> Open App
           </a>
           <button
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 lg:hidden"
@@ -85,6 +93,12 @@ export function Header() {
               {n.label}
             </a>
           ))}
+          <a href={LINKS.web} target="_blank" rel="noreferrer" className="block py-3.5 text-white/80">
+            Open Web App
+          </a>
+          <a href={LINKS.apk} target="_blank" rel="noreferrer" className="block py-3.5 text-white/80">
+            Download APK
+          </a>
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="block py-3.5 text-white/80">
             GitHub
           </a>

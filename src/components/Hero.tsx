@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ArrowRight, Download, Github, Mic, ShieldCheck, Sparkles } from 'lucide-react'
-import { DIALECTS, LINKS, MODULES, SITUATIONS, STARTERS, TAGLINES, VOICES } from '@/data/sultiai'
+import { ArrowRight, Download, Github, Globe, Mic, ShieldCheck, Sparkles } from 'lucide-react'
+import { DIALECTS, LANGUAGE_COUNT, LEVELS, LINKS, PHILIPPINE_LANGUAGE_COUNT, SITUATIONS, STARTERS, TAGLINES, VOICES } from '@/data/sultiai'
 
 // Real entries from src/utils/bisayaWords.js (DICTIONARY)
 const SAMPLE_TURNS = [
@@ -40,8 +40,11 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={LINKS.apk} target="_blank" rel="noreferrer" className="btn btn-primary">
-              <Download size={18} /> Download SultiAI APK <ArrowRight size={16} />
+            <a href={LINKS.web} target="_blank" rel="noreferrer" className="btn btn-primary">
+              <Globe size={18} /> Open Web App <ArrowRight size={16} />
+            </a>
+            <a href={LINKS.apk} target="_blank" rel="noreferrer" className="btn btn-ghost">
+              <Download size={17} /> Download APK
             </a>
             <a href={LINKS.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
               <Github size={17} /> View source
@@ -49,9 +52,9 @@ export function Hero() {
           </div>
 
           <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/45">
-            <ShieldCheck size={15} className="text-mint" /> Android APK
-            <span>·</span> Free download
-            <span>·</span> Open source, MIT License
+            <ShieldCheck size={15} className="text-mint" /> Web app + Android APK
+            <span>·</span> Free — 5,000 AI tokens/month
+            <span>·</span> Open source
           </p>
 
           <div className="mt-10 flex items-center gap-4">
@@ -66,8 +69,8 @@ export function Hero() {
               ))}
             </div>
             <div className="text-sm leading-snug">
-              <div className="font-semibold">One companion. Three Visayan languages.</div>
-              <div className="text-white/50">{DIALECTS.map((d) => d.name).join(' · ')}</div>
+              <div className="font-semibold">One companion. {LANGUAGE_COUNT} languages.</div>
+              <div className="text-white/50">{PHILIPPINE_LANGUAGE_COUNT} Philippine · 34 worldwide</div>
             </div>
           </div>
         </div>
@@ -93,7 +96,7 @@ function PhonePreview() {
         </span>
         <div className="text-sm leading-tight">
           <strong className="block">Voice Mode</strong>
-          <small className="text-white/50">Say “Hi Sulti” to begin</small>
+          <small className="text-white/50">Say hello to begin</small>
         </div>
       </div>
 
@@ -129,7 +132,7 @@ function PhonePreview() {
           <div className="mt-6 text-center">
             <div className="text-xl font-bold">Hi! I'm SULTI</div>
             <span className="mt-2 inline-block rounded-full bg-gradient-to-r from-mint to-mint-soft px-3 py-1 text-[11px] font-bold text-ink">
-              Your Bisaya AI Tutor
+              Your Bisaya AI Coach
             </span>
           </div>
 
@@ -169,7 +172,7 @@ function PhonePreview() {
         </div>
       </div>
       <p className="mt-4 text-center text-[11px] uppercase tracking-[0.2em] text-white/35">
-        Recreated from the app's Voice Mode screen
+        Recreated from the app's Voice Agents
       </p>
     </div>
   )
@@ -177,10 +180,10 @@ function PhonePreview() {
 
 function Stats() {
   const stats = [
-    { value: MODULES.length, label: 'Learning modules' },
-    { value: SITUATIONS.length, label: 'Roleplay situations' },
-    { value: DIALECTS.length, label: 'Visayan languages' },
-    { value: VOICES.length, label: 'Character voices' },
+    { value: VOICES.length, label: 'AI coaches' },
+    { value: LANGUAGE_COUNT, label: 'Languages' },
+    { value: LEVELS.length, label: 'Journey levels' },
+    { value: SITUATIONS.length, label: 'Scenario adventures' },
   ]
   return (
     <div className="relative mx-auto max-w-7xl px-5 lg:px-8">

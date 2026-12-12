@@ -4,7 +4,7 @@ import '../styles.css'
 
 const siteName = 'SultiAI — AI Language Companion for Context-Aware Communication'
 const siteDescription =
-  'SultiAI is an AI-powered language companion that helps non-native speakers communicate naturally and confidently in Cebuano, Hiligaynon, and Waray. Download the Android APK.'
+  'SultiAI is an AI-powered language companion for learning Bisaya and Filipino — AI coaches, voice practice, live translation, and scenario adventures. Free on the web and Android.'
 
 export const Route = createRootRoute({
   head: () => ({

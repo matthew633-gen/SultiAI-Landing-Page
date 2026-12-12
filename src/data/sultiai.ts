@@ -1,33 +1,35 @@
 /**
- * All landing-page content, taken from the original SultiAI repository:
- * https://github.com/Git-coder-err/SultiAI
+ * All landing-page content, synced with the current SultiAI product:
+ * https://github.com/bbluey302-ui/SultiAI-Src
  *
- * Each block notes the source file it comes from so it can be kept in sync.
+ * The shipped product is a React + Vite web app (sultiai-app.onrender.com)
+ * plus an Android WebView wrapper APK. Each block notes its source.
  */
 
 export const LINKS = {
-  apk: 'https://drive.google.com/file/d/11bsbRbR-gXfPuGJyYFKerPOGE-0ims6p/view?usp=sharing',
-  github: 'https://github.com/Git-coder-err/SultiAI',
+  web: 'https://sultiai-app.onrender.com',
+  apk: 'https://drive.google.com/drive/folders/16jaaNaXca2DaS2OfO1IdtcGsHLtIZk5d?usp=sharing',
+  github: 'https://github.com/bbluey302-ui/SultiAI-Src',
   license: 'https://github.com/Git-coder-err/SultiAI/blob/main/LICENSE',
   authors: 'https://github.com/Git-coder-err/SultiAI/blob/main/AUTHORS.md',
   aiService: 'https://github.com/Git-coder-err/SultiAI/tree/main/ai-service',
 }
 
-// app.json
+// app/build.gradle.kts
 export const APP = {
   name: 'SultiAI',
   version: '1.0.0',
-  androidPackage: 'com.sultiai.app',
-  framework: 'Expo SDK 57 · React Native 0.86',
+  androidPackage: 'com.aistudio.sultiai.jmcph',
+  framework: 'React · Vite · Kotlin WebView',
   permissions: [
-    { name: 'Microphone', why: 'Voice conversations with your AI tutor' },
-    { name: 'Camera', why: 'AR scenes that label everyday objects' },
+    { name: 'Microphone', why: 'Voice agents and real-time Live Translation' },
+    { name: 'Camera', why: 'Scan & Translate OCR and AR cultural scenarios' },
     { name: 'Audio settings', why: 'Clear playback during voice sessions' },
-    { name: 'Foreground media', why: 'Keeps tutor audio playing smoothly' },
+    { name: 'File access', why: 'Photo uploads for image translation' },
   ],
 }
 
-// README.md — "Learn Bisaya. Speak Confidently." typing banner + intro
+// Landing hero taglines
 export const TAGLINES = [
   'Learn Bisaya. Speak Confidently.',
   'AI-Powered Context-Aware Communication',
@@ -36,7 +38,7 @@ export const TAGLINES = [
   'Language Technology for Cultural Preservation',
 ]
 
-// src/utils/pronunciationPhrases.js → DIALECTS + PHRASES
+// src/data/languageCatalog.ts → DIALECTS + sample PHRASES (cebuano / hiligaynon / waray)
 export type DialectId = 'cebuano' | 'hiligaynon' | 'waray'
 export const DIALECTS: { id: DialectId; name: string; tagline: string; code: string }[] = [
   { id: 'cebuano', name: 'Cebuano', tagline: 'Bisaya · Central Visayas', code: 'ceb' },
@@ -78,19 +80,19 @@ export const PHRASES: Record<DialectId, Phrase[]> = {
   ],
 }
 
-// README.md → Features
+// Sulti AI hub → FEATURES
 export const FEATURES = [
-  { icon: 'mic', title: 'Real-Time Speech Recognition', body: 'Convert spoken conversations into text using speech recognition technology.' },
-  { icon: 'brain', title: 'Context Understanding', body: 'Analyze conversational intent and context rather than relying only on direct word translation.' },
-  { icon: 'lightbulb', title: 'AI Response Suggestions', body: 'Provide natural response recommendations appropriate for the current situation.' },
-  { icon: 'languages', title: 'Translation Support', body: 'Assist users in understanding unfamiliar words, phrases, and expressions.' },
-  { icon: 'bot', title: 'AI Avatar Companion', body: 'An interactive AI companion designed to make language learning more engaging.' },
-  { icon: 'sparkles', title: 'Personalized Learning', body: 'Adapt language assistance based on user progress and learning preferences.' },
-  { icon: 'users', title: 'Community Learning', body: 'Support collaborative language learning and cultural exchange.' },
-  { icon: 'trophy', title: 'Gamified Learning', body: 'Use XP, challenges, achievements, and progress tracking to encourage continued practice.' },
+  { icon: 'bot', title: '5 AI Coaches', body: 'Jen (Bisaya), Mika (Filipino), Adam (interviews), GenTech (communication), and Kevin (everyday conversation) — each a specialist.' },
+  { icon: 'mic', title: 'Voice Agents', body: 'Real-time speech-to-speech practice powered by Whisper speech recognition, with pronunciation feedback.' },
+  { icon: 'languages', title: 'Live Translation', body: 'Real-time speech and text translation across 46 languages — 12 Philippine dialects plus worldwide.' },
+  { icon: 'scan', title: 'Scan & Translate', body: 'Point your camera at signs, menus, and documents — OCR extracts the text and translates it instantly.' },
+  { icon: 'route', title: 'Scenario Adventures', body: 'Story-driven Bisaya journeys through Davao — carinderias, markets, jeepneys, and Multicabs.' },
+  { icon: 'trophy', title: 'XP, Streaks & Badges', body: 'Earn XP in lessons, voice, and scenarios. Keep streaks alive and unlock badges for every milestone.' },
+  { icon: 'users', title: 'Community & Living Lexicon', body: 'Connect with fellow learners, share phrases, and help preserve heritage words for future generations.' },
+  { icon: 'watch', title: 'Wearable Companion', body: 'Take SultiAI to your smartwatch — quick phrases, talk-to-AI, and translation right on your wrist.' },
 ] as const
 
-// README.md → Core Principle
+// Core learning loop (concept unchanged in the new app)
 export const CORE_LOOP = [
   { step: 'Speak', body: 'Talk in your own words — SultiAI listens through real-time speech recognition.' },
   { step: 'Analyze', body: 'Your speech becomes text so the meaning can be examined.' },
@@ -100,7 +102,6 @@ export const CORE_LOOP = [
   { step: 'Learn', body: 'Every exchange becomes learning data that adapts to your progress.' },
 ]
 
-// README.md → "The goal is to help users move from"
 export const JOURNEY = [
   'Translation Dependency',
   'Contextual Understanding',
@@ -109,145 +110,162 @@ export const JOURNEY = [
   'Conversational Confidence',
 ]
 
-// README.md → Why SultiAI?
 export const TRANSLATOR_FLOW = ['Word', 'Translation', 'Result']
 export const SULTI_FLOW = ['Speech', 'Context', 'Intent', 'Situation', 'Recommendation', 'Learning', 'Confidence']
 export const UNDERSTANDING = ['Context', 'Tone', 'Situation', 'Intent', 'Cultural meaning', 'Appropriate responses']
 
-// src/screens/LearnScreen.js → learning modules
+// Sulti AI hub → MODULES (12 tiles + promo card)
 export const MODULES = [
-  { title: 'Voice Practice', body: 'Speak with SULTI voice' },
-  { title: 'Scenario Practice', body: 'Roleplay real situations' },
-  { title: 'Phrasebook', body: 'Essential Bisaya phrases' },
+  { title: 'AI Coach Hub', body: 'Chat with five specialized AI coaches' },
+  { title: 'Voice Agents', body: 'Speech practice with live feedback' },
+  { title: 'Live Translation', body: 'Real-time translate as you speak' },
+  { title: 'Text Translator', body: '46 languages, text to text' },
+  { title: 'Scan & Translate', body: 'OCR camera translation' },
+  { title: 'Courses & Lessons', body: 'Structured Bisaya curriculum' },
+  { title: 'Scenario Adventures', body: 'Davao story-driven roleplays' },
   { title: 'Flashcards', body: 'Review saved phrases' },
   { title: 'Pronunciation Lab', body: 'Check speech accuracy' },
-  { title: 'Grammar', body: 'Cebuano sentence structure' },
-  { title: 'Vocabulary Notebook', body: 'Master your word bank' },
-  { title: 'Listening', body: 'Train your ear for Bisaya' },
-  { title: 'Writing', body: 'Compose with confidence' },
-  { title: 'Reading', body: 'Read & understand Bisaya' },
-  { title: 'Sulti Switch', body: 'Bilingual thinking mode' },
-  { title: 'Culture Notes', body: 'Understand Cebuano life' },
-  { title: 'Review Center', body: 'Reinforce what you learned' },
+  { title: 'Phrasebook', body: 'Essential Bisaya phrases' },
+  { title: 'Community', body: 'Learn together, share phrases' },
+  { title: 'Living Lexicon', body: 'Preserve heritage words' },
+  { title: 'Wearable Companion', body: 'SultiAI on your smartwatch' },
 ]
 
-// src/utils/situations.js → SITUATIONS
+// src/data/chatScenariosData.ts + scenarioAdventureData.ts → SITUATIONS
 export const SITUATIONS = [
-  { emoji: '👋', label: 'Greetings', desc: 'Meeting someone new', roleplay: 'Meeting a new friend and introducing yourself in Bisaya', level: 'beginner', color: '#14B8A6' },
-  { emoji: '🛒', label: 'Market', desc: 'Buying at the market', roleplay: 'Bargaining at the local market for fresh produce', level: 'beginner', color: '#10B981' },
-  { emoji: '🍽️', label: 'Restaurant', desc: 'Ordering food', roleplay: 'Ordering food at a restaurant in Cebu and asking for recommendations', level: 'beginner', color: '#F59E0B' },
-  { emoji: '🧭', label: 'Directions', desc: 'Asking for directions', roleplay: 'Asking a local for directions to a nearby landmark', level: 'intermediate', color: '#8B5CF6' },
-  { emoji: '🚌', label: 'Jeepney', desc: 'Riding jeepney', roleplay: 'Riding the jeepney, telling the driver where to stop, and paying fare', level: 'intermediate', color: '#EF4444' },
-  { emoji: '🏥', label: 'Hospital', desc: 'Medical visits', roleplay: 'At the hospital explaining symptoms to a nurse or doctor', level: 'intermediate', color: '#06B6D4' },
-  { emoji: '🚨', label: 'Emergency', desc: 'Emergency situations', roleplay: 'An emergency situation where you need to ask for help in Bisaya', level: 'intermediate', color: '#FF6B6B' },
-  { emoji: '🤝', label: 'Friends', desc: 'Casual conversation', roleplay: 'Meeting new friends and having a casual chat', level: 'beginner', color: '#EC4899' },
-  { emoji: '✈️', label: 'Travel', desc: 'Travel & tourism', roleplay: 'Traveling around Cebu as a tourist asking about places to visit', level: 'intermediate', color: '#2563EB' },
-  { emoji: '💼', label: 'Interview', desc: 'Job interview', roleplay: 'A job interview conducted partly in Bisaya', level: 'advanced', color: '#6366F1' },
-  { emoji: '📚', label: 'School', desc: 'Campus life', roleplay: 'Talking with a classmate or teacher at school in Bisaya', level: 'beginner', color: '#0EA5E9' },
-  { emoji: '🏢', label: 'Workplace', desc: 'Office talk', roleplay: 'A short workplace conversation with a coworker in Bisaya', level: 'advanced', color: '#64748B' },
+  { emoji: '👋', label: 'Introducing Yourself', desc: 'First conversations', roleplay: 'Meeting someone new and introducing yourself in Bisaya', level: 'beginner', color: '#14B8A6' },
+  { emoji: '☕', label: 'Ordering at a Café', desc: 'Cafe roleplay', roleplay: 'Ordering drinks and snacks at a local café', level: 'beginner', color: '#F59E0B' },
+  { emoji: '🛒', label: 'Shopping at a Market', desc: 'Bargaining practice', roleplay: 'Bargaining for fresh produce at the public market', level: 'beginner', color: '#10B981' },
+  { emoji: '🍽️', label: 'Carinderia ni Nang Lita', desc: 'First visit', roleplay: 'Your first visit to a carinderia — ordering sulibongs and chatting with the cook', level: 'beginner', color: '#EC4899' },
+  { emoji: '🍜', label: 'Karinderya ni Aling Nena', desc: 'First visit', roleplay: 'Navigating a neighborhood karinderya and ordering like a local', level: 'beginner', color: '#F97316' },
+  { emoji: '🛵', label: 'Multicab to Matina', desc: 'Commuter journey', roleplay: 'Riding the Multicab across town and telling the driver your stop', level: 'intermediate', color: '#EF4444' },
+  { emoji: '🚌', label: 'Jeepney Ride', desc: 'Commuter journey', roleplay: 'Riding the jeepney — fare, stops, and "Para!" like a pro', level: 'intermediate', color: '#8B5CF6' },
+  { emoji: '🛍️', label: 'Hangyo at Bankerohan', desc: 'Market art', roleplay: 'The art of hangyo — bargaining with vendors at Bankerohan Market', level: 'intermediate', color: '#06B6D4' },
+  { emoji: '🧭', label: 'Asking Directions', desc: 'Navigation', roleplay: 'Asking a local for directions to a nearby landmark', level: 'intermediate', color: '#6366F1' },
+  { emoji: '💼', label: 'Mock BPO Interview', desc: 'Job interview', roleplay: 'A mock BPO call-center interview conducted partly in Bisaya', level: 'advanced', color: '#2563EB' },
+  { emoji: '🖥️', label: 'IT Standup & Pitch', desc: 'Workplace', roleplay: 'Tech standup updates and a workplace pitch in clear Bisaya', level: 'advanced', color: '#64748B' },
+  { emoji: '🗣️', label: 'Everyday Fluency', desc: 'Conversation clinic', roleplay: 'Casual conversation drills — particles, banter, and natural rhythm', level: 'intermediate', color: '#0EA5E9' },
 ]
 
-// README.md → real-world situations SultiAI supports
-export const PLACES = ['🏫 Schools', '💼 Workplaces', '🚌 Public transportation', '🍽️ Restaurants', '🏥 Hospitals', '🏛️ Government offices', '🛍️ Everyday social interactions']
+// Places covered across lessons & scenarios
+export const PLACES = ['🏫 Schools', '💼 Workplaces', '🚌 Public transportation', '🍽️ Restaurants & carinderias', '🏥 Hospitals & clinics', '🛍️ Markets', '🏙️ Cities across the Visayas & Mindanao']
 
-// src/utils/bisayaWords.js → POPULAR_STARTERS
-export const STARTERS = ['Teach Greetings', 'Practice Pronunciation', 'Learn Numbers', 'Translate English', 'Daily Conversation']
+// Sample starter chips (app quick actions)
+export const STARTERS = ['Chat with a coach', 'Live translate', 'Scan & translate', 'Daily challenge', 'Voice practice']
 
-// README.md → Character Voices
+// src/data/aiCoachesData.ts → VOICES (AI coaches)
 export const VOICES = [
-  { name: 'Blessica', style: 'Warm female', personality: 'Friendly and approachable' },
-  { name: 'Angel', style: 'Clear male', personality: 'Patient and supportive' },
-  { name: 'Sultan', style: 'Authoritative male', personality: 'Confident and culturally grounded' },
-  { name: 'Lola', style: 'Gentle female', personality: 'Wise and encouraging' },
+  { name: 'Sulti AI Jen', style: 'Bisaya Coach', personality: 'Patient, everyday Bisaya conversations' },
+  { name: 'Sulti AI Mika', style: 'Filipino Coach', personality: 'Tagalog fluency and expressions' },
+  { name: 'Sulti AI Adam', style: 'Interview Coach', personality: 'Mock interviews and professional speaking' },
+  { name: 'Sulti AI GenTech', style: 'Communication Expert', personality: 'Workplace clarity and executive presence' },
+  { name: 'Sulti AI Kevin', style: 'Conversation Partner', personality: 'Casual, real-world dialogue' },
 ]
 
-// src/constants/xp.ts
+// src/data/languageCatalog.ts → 12 Philippine + 34 worldwide entries
+export const LANGUAGE_COUNT = 46
+export const PHILIPPINE_LANGUAGE_COUNT = 12
+
+// src/data/languageJourneyData.ts → Cebuano journey (9 levels)
 export const LEVELS = [
-  { label: 'Starter', xp: 0, color: '#3B82F6' },
-  { label: 'Beginner', xp: 100, color: '#10B981' },
-  { label: 'Intermediate', xp: 250, color: '#F59E0B' },
-  { label: 'Advanced', xp: 500, color: '#EF4444' },
-  { label: 'Expert', xp: 1000, color: '#8B5CF6' },
-  { label: 'Master', xp: 2000, color: '#EC4899' },
-  { label: 'Grandmaster', xp: 3500, color: '#06B6D4' },
-  { label: 'Native-like', xp: 5000, color: '#14B8A6' },
+  { label: 'Foundations', xp: 500, color: '#14B8A6' },
+  { label: 'Everyday Words', xp: 600, color: '#10B981' },
+  { label: 'Basic Conversations', xp: 700, color: '#F59E0B' },
+  { label: 'Real-Life Situations', xp: 800, color: '#8B5CF6' },
+  { label: 'Speaking & Pronunciation', xp: 900, color: '#EF4444' },
+  { label: 'Grammar & Sentences', xp: 1000, color: '#6366F1' },
+  { label: 'Culture & Context', xp: 1100, color: '#EC4899' },
+  { label: 'Real Conversation', xp: 1200, color: '#06B6D4' },
+  { label: 'Language Mastery', xp: 1500, color: '#14B8A6' },
 ]
 export const XP_ACTIONS = [
-  { action: 'Tutor lesson', xp: 20 },
-  { action: 'Voice practice — learn', xp: 15 },
-  { action: 'Start a roleplay', xp: 15 },
-  { action: 'Voice practice — turn', xp: 10 },
-  { action: 'AR scan', xp: 10 },
-  { action: 'Whisper interaction', xp: 8 },
-  { action: 'Tutor chat', xp: 5 },
-  { action: 'Flashcard known', xp: 5 },
-  { action: 'Save a phrase', xp: 5 },
+  { action: 'Scenario adventure', xp: 30 },
+  { action: 'Voice practice turn', xp: 25 },
+  { action: 'Pronunciation check', xp: 25 },
+  { action: 'Lesson completed', xp: 20 },
+  { action: 'Listening exercise', xp: 15 },
+  { action: 'Vocabulary review', xp: 15 },
+  { action: 'Daily goal reached', xp: 50 },
+  { action: 'Level challenge', xp: 100 },
+  { action: 'Final assessment', xp: 250 },
 ]
 
-// src/constants/achievements.ts
+// src/data/languageJourneyData.ts → badges
 export const ACHIEVEMENTS = [
-  { title: 'First Steps', body: 'Earn your first 100 XP' },
-  { title: 'Century', body: 'Earn 1,000 XP' },
-  { title: 'Dedicated', body: 'Earn 5,000 XP' },
-  { title: 'Getting Started', body: 'Maintain a 3-day streak' },
-  { title: 'Consistent', body: 'Maintain a 7-day streak' },
-  { title: 'Unstoppable', body: 'Maintain a 30-day streak' },
-  { title: 'Goal Crusher', body: 'Reach your daily XP goal' },
+  { title: 'First Steps', body: 'Complete your first lessons' },
+  { title: 'First Conversation', body: 'Finish the conversation level' },
+  { title: '7-Day Speaker', body: 'Keep a 7-day learning streak' },
+  { title: 'Good Listener', body: 'Complete listening challenges' },
+  { title: 'Confident Speaker', body: 'Complete speaking levels' },
+  { title: 'Word Collector', body: 'Build your vocabulary bank' },
+  { title: 'Real World Ready', body: 'Finish scenario practice' },
+  { title: 'Culture Explorer', body: 'Discover heritage words' },
+  { title: 'Cebuano Starter', body: 'Finish Cebuano Level 01' },
+  { title: 'Cebuano Explorer', body: 'Finish Cebuano Level 06' },
+  { title: 'Cebuano Master', body: 'Finish all 9 levels & capstone' },
 ]
 
-// ai-service/pronunciation.py + main.py
-export const ACOUSTIC_FEATURES = [
-  { name: 'MFCC', body: 'Mel-frequency cepstral coefficients capture the shape of each sound you make.' },
-  { name: 'Pitch', body: 'Pitch mean and variation are tracked to check stress and intonation.' },
-  { name: 'Formants', body: 'Vowel formants are measured with Praat (parselmouth) to compare vowel quality.' },
-  { name: 'Energy', body: 'Energy consistency and speaking rate show rhythm and fluency.' },
-  { name: 'DTW', body: 'Dynamic time warping aligns your recording with the target phrase before scoring.' },
+// server AI pipeline → ACOUSTIC_FEATURES renamed PROVIDERS
+export const PROVIDERS = [
+  { name: 'LLM chain', body: 'Every coach falls back across Groq (gpt-oss-120b), OpenRouter (Gemma), and Gemini — so replies keep flowing.' },
+  { name: 'Whisper STT', body: 'Groq Whisper large-v3 transcribes your speech for voice agents, live translation, and pronunciation.' },
+  { name: 'TTS voices', body: 'Natural text-to-speech brings every coach and translation to life.' },
+  { name: 'Local NLP', body: 'Embeddings, an intent engine, and a local BERT model run on the server for fast, private intent detection.' },
 ]
 export const AI_ENDPOINTS = [
-  { method: 'GET', path: '/health', body: 'Service health check' },
-  { method: 'POST', path: '/score', body: 'Audio + expected text → 0–100 score, feedback, phoneme breakdown, metrics' },
-  { method: 'POST', path: '/phonemes', body: 'Bisaya text → phoneme sequence (ceb by default)' },
+  { method: 'POST', path: '/api/whisper', body: 'Speech-to-text transcription' },
+  { method: 'POST', path: '/api/voice', body: 'Voice agent sessions' },
+  { method: 'POST', path: '/api/tutor', body: 'AI coach conversations' },
+  { method: 'POST', path: '/api/ar', body: 'Camera scenario recognition' },
+  { method: 'GET', path: '/api/v1/lexicon', body: 'Living Lexicon (public API)' },
+  { method: 'GET', path: '/api/health', body: 'Service health check' },
 ]
 
-// README.md → AI Conversation Pipeline
+// AI conversation pipeline (real flow in the new app)
 export const PIPELINE = [
-  { name: 'Whisper', body: 'Speech → Text' },
-  { name: 'BERT', body: 'Intent + Context' },
-  { name: 'Context Engine', body: 'Situation + Meaning' },
-  { name: 'AI Recommendation', body: 'Response Suggestions' },
-  { name: 'Translation / Explanation', body: 'Understand every word' },
-  { name: 'Your Response', body: 'Becomes learning data' },
+  { name: 'Speech', body: 'Whisper transcribes what you say' },
+  { name: 'Context', body: 'Intent engine + local BERT read the situation' },
+  { name: 'Coach reply', body: 'Groq / OpenRouter / Gemini chain responds' },
+  { name: 'Voice', body: 'TTS speaks the reply back' },
+  { name: 'Translate', body: '46-language translation on demand' },
+  { name: 'Learn', body: 'Progress, XP & streaks update' },
 ]
 
-// README.md → Technology Stack
+// package.json + server/package.json → STACK
 export const STACK = [
-  { layer: 'Mobile', items: ['React Native', 'Expo', 'TypeScript'] },
-  { layer: 'Web & Admin', items: ['React', 'Next.js', 'Tailwind CSS'] },
-  { layer: 'API Gateway', items: ['Node.js', 'Express', 'TypeScript', 'JWT'] },
-  { layer: 'AI Services', items: ['FastAPI', 'Whisper', 'BERT', 'librosa', 'Praat'] },
-  { layer: 'Data', items: ['PostgreSQL', 'Supabase', 'Drizzle ORM'] },
-  { layer: 'Cloud AI', items: ['Groq', 'xAI Voice Mode', 'ElevenLabs TTS'] },
+  { layer: 'Web App', items: ['React 19', 'Vite', 'Tailwind CSS 4', 'TypeScript'] },
+  { layer: 'Android App', items: ['Kotlin', 'WebView', 'GitHub Actions APK'] },
+  { layer: 'Backend', items: ['Node.js', 'Express', 'TypeScript', 'Supabase Auth'] },
+  { layer: 'AI Services', items: ['Groq', 'OpenRouter', 'Gemini', 'Whisper STT', 'TTS', 'Local BERT'] },
+  { layer: 'Data', items: ['Drizzle ORM', 'SQLite / MySQL', 'Supabase'] },
+  { layer: 'Extras', items: ['Tesseract.js OCR', 'WebSockets', 'Wearable companion'] },
 ]
 
-// README.md → Local AI Mode
+// Local vs cloud AI (server/nlp runs locally; providers are cloud)
 export const LOCAL_MODELS = [
-  { model: 'TinyLlama 1.1B', size: '~600 MB', purpose: 'Local language responses' },
-  { model: 'Whisper Tiny', size: '~300 MB', purpose: 'Speech-to-text' },
-  { model: 'Windows TTS', size: 'Built-in', purpose: 'Local voice synthesis' },
+  { model: 'Local BERT', size: 'On-server', purpose: 'Intent & context detection' },
+  { model: 'Embeddings', size: 'On-server', purpose: 'Semantic matching for recommendations' },
+  { model: 'Intent engine', size: 'On-server', purpose: 'Fast rule + model hybrid routing' },
+]
+export const CLOUD_MODELS = [
+  { model: 'Groq', size: 'Cloud', purpose: 'gpt-oss-120b chat + Whisper large-v3 STT' },
+  { model: 'OpenRouter', size: 'Cloud', purpose: 'Gemma fallback for every coach' },
+  { model: 'Gemini', size: 'Cloud', purpose: 'gemini-3.8-flash final fallback' },
+  { model: 'TTS', size: 'Cloud', purpose: 'Natural voice for coaches & translations' },
 ]
 
-// README.md → Development Status
+// Development roadmap — product is live; Play Store & iOS remain
 export const PHASES = [
-  { name: 'Capstone 1', body: 'Research, planning & system architecture', current: true },
+  { name: 'Capstone 1', body: 'Research, planning & system architecture', current: false },
   { name: 'Capstone 2', body: 'Development & implementation', current: false },
-  { name: 'Capstone 3', body: 'Testing & deployment', current: false },
-  { name: 'Final System', body: 'Released SultiAI', current: false },
+  { name: 'Capstone 3', body: 'Testing, deployment & polish', current: true },
+  { name: 'Next release', body: 'Play Store launch & iOS app', current: false },
 ]
 
-// README.md → Contributors / Adviser, AUTHORS.md
+// AUTHORS.md → TEAM (roles per team credits)
 export const TEAM = [
   { name: 'Kevin Albert A. Nisperos', role: 'Developer · Original concept' },
-  { name: 'Genesis Diaz', role: 'Developer' },
+  { name: 'Genesis Diaz', role: 'Full Stack Developer' },
   { name: 'Jevan Adam Mulato', role: 'Developer' },
 ]
 export const ADVISER = { name: 'Ryan N. Billera, LPT', role: 'Capstone Adviser' }
@@ -256,23 +274,27 @@ export const SCHOOL = 'Jose Maria College Foundation, Inc.'
 export const FAQ = [
   {
     q: 'What is SultiAI?',
-    a: 'SultiAI is an AI Language Companion for Context-Aware Communication. Unlike traditional translation apps that simply convert words, it understands conversational context and helps you choose appropriate responses — so you gradually become a more independent, confident speaker.',
+    a: 'SultiAI is an AI Language Companion for Context-Aware Communication. Beyond word-for-word translation, it pairs you with specialized AI coaches for Bisaya and Filipino, voice practice, live translation, and scenario adventures rooted in real Davao life — helping you become a confident speaker, not just a translator.',
+  },
+  {
+    q: 'Do I need to install anything?',
+    a: 'No. SultiAI runs in any modern browser at sultiai-app.onrender.com — sign in and start learning instantly. There is also an Android APK if you prefer an app icon with camera and microphone access.',
   },
   {
     q: 'Which languages does it cover?',
-    a: 'Three Visayan languages: Cebuano (Bisaya · Central Visayas), Hiligaynon (Ilonggo · Western Visayas), and Waray (Waray-Waray · Eastern Visayas). Each has its own phrases and pronunciation guides in the app.',
+    a: 'The language catalog covers 12 Philippine languages — Cebuano/Bisaya, Filipino/Tagalog, English, Hiligaynon, Ilocano, Bikol, Waray, Kapampangan, Pangasinan, Maranao, Tausug, and Maguindanaon — plus 34 worldwide languages for text, voice, and live translation.',
   },
   {
     q: 'How do I install the APK?',
-    a: 'Tap “Download APK” to open the file on Google Drive, then download it to your Android phone. Open the downloaded file and, if prompted, allow your browser or file manager to install unknown apps. The app installs as com.sultiai.app.',
+    a: 'Tap “Download APK” to open the Google Drive folder, download the APK to your Android phone, then open it. If prompted, allow your browser or file manager to install unknown apps. The app installs as com.aistudio.sultiai.jmcph.',
   },
   {
     q: 'Why does the app ask for microphone and camera access?',
-    a: 'The microphone is used for voice conversations with your AI tutor and pronunciation practice. The camera powers AR scenes that help you learn Bisaya words for objects around you.',
+    a: 'The microphone powers voice agents, live translation, and pronunciation practice. The camera enables Scan & Translate OCR and AR cultural scenarios that label everyday objects.',
   },
   {
-    q: 'How does pronunciation scoring work?',
-    a: 'The SultiAI Python AI service extracts MFCC, pitch, formant, and energy features from your recording, aligns it with the target phrase using dynamic time warping, and compares phonemes to produce a 0–100 score with tips.',
+    q: 'Is SultiAI free?',
+    a: 'Yes. Every account includes 5,000 AI tokens per month — enough for coach chats, voice practice, live translation, scanning, and all learning features. Tokens refresh monthly; no credit card required.',
   },
   {
     q: 'Is SultiAI open source?',

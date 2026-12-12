@@ -16,15 +16,15 @@ export function Dialects() {
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2 lg:px-8">
         <div>
           <SectionHead
-            eyebrow="Three dialects"
+            eyebrow="Philippine languages"
             title={
               <>
                 Different words. <span className="font-display italic text-gradient">Same warm welcome.</span>
               </>
             }
           >
-            The Pronunciation Lab ships with phrase sets for Cebuano, Hiligaynon and Waray. Pick a dialect and explore the
-            same everyday phrases across the Visayas.
+            SultiAI's catalog covers 12 Philippine languages and 34 worldwide ones. Here's a taste — the same everyday
+            phrases across three Visayan languages.
           </SectionHead>
 
           <div className="reveal mt-10 overflow-hidden rounded-3xl border border-white/10">
@@ -111,7 +111,7 @@ export function Dialects() {
             </button>
           </div>
           <p className="mt-4 text-center text-xs text-white/35">
-            Phrases and stress guides from the app's Pronunciation Lab data
+            Sample phrases and stress guides across three Visayan languages
           </p>
         </div>
       </div>
@@ -124,14 +124,14 @@ export function Voices() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
       <SectionHead
-        eyebrow="Character voices"
+        eyebrow="AI coaches"
         title={
           <>
             Choose who you <span className="font-display italic text-gradient">talk with.</span>
           </>
         }
       >
-        SULTI speaks through four characters, each with its own voice and personality.
+        The Sulti AI hub ships five specialized coaches — each with its own role, personality, and conversation style.
       </SectionHead>
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {VOICES.map((v, k) => (
@@ -168,17 +168,17 @@ export function Progress() {
           eyebrow="Gamified learning"
           title={
             <>
-              From Starter to <span className="font-display italic text-gradient">Native-like.</span>
+              From Foundations to <span className="font-display italic text-gradient">Language Mastery.</span>
             </>
           }
         >
-          Earn XP for every lesson, roleplay and voice turn. Keep your streak alive and unlock achievements as you go.
+          Earn XP for every lesson, scenario, and voice turn across the Cebuano, Filipino, and English journeys. Keep your streak alive and unlock badges as you go.
         </SectionHead>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
           <div className="reveal rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
             <div className="flex items-center gap-2 text-sm font-semibold text-white/70">
-              <Star size={16} className="text-star" /> 8 levels
+              <Star size={16} className="text-star" /> {LEVELS.length} journey levels
             </div>
             <ol className="mt-6 space-y-3">
               {LEVELS.map((l, k) => (
